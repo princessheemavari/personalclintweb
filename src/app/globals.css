@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fff6fa;
+  --surface: #ffffff;
+  --surface-2: #fdeef6;
+  --ink: #38102c;
+  --muted: #7a5570;
+  --primary: #c2187a;
+  --primary-dark: #9c1060;
+  --violet: #7c3aed;
+  --line: #f3d3e4;
+  --gold: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(194, 24, 122, 0.15);
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] transition;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-pink-200 transition hover:bg-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-violet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--violet)] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-violet-200 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-2)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-3xl bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)]/70;
+  }
+}

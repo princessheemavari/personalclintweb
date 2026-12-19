@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VISITOR
+}
+
+enum LockedFolderAccess {
+  ADMIN_ONLY
+  APPROVED_VISITORS
+}
+
+model User {
+  id                  String    @id @default(cuid())
+  name                String
+  email               String    @unique
+  passwordHash        String
+  role                Role      @default(VISITOR)
+  isBlocked           Boolean   @default(false)
+  isApprovedForLocked Boolean   @default(false)
+  emailVerified       DateTime?
+  tokenVersion        Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  conversation            Conversation?
+  sentMessages            Message[]
+  passwordResetTokens     PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Profile {
+  id                  String   @id @default("main")
+  name                String
+  tagline             String
+  bio                 String
+  city                String
+  college             String
+  languages           String
+  interests           String
+  email               String
+  facebook            String
+  instagram           String   @default("")
+  mainPhotoUrl        String?
+  mainPhotoStorageKey String?
+  updatedAt           DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                  String             @id @default("main")
+  siteTitle           String             @default("Ashini Ashini")
+  chatEnabled         Boolean            @default(true)
+  registrationEnabled Boolean            @default(true)
+  lockedFolderAccess  LockedFolderAccess @default(ADMIN_ONLY)
+  chatRulesText       String
+  updatedAt           DateTime           @updatedAt
+}
+
+model Folder {
+  id                   String   @id @default(cuid())
+  name                 String
+  description          String   @default("")
+  coverPhotoUrl        String?
+  coverPhotoStorageKey String?
+  gradient             String   @default("from-pink-500 to-rose-500")
+  isLocked             Boolean  @default(false)
+  sortOrder            Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  photos Photo[]
+
+  @@index([sortOrder])
+}
+
+model Photo {
+  id         String   @id @default(cuid())
+  folderId   String
+  imageUrl   String
+  storageKey String?
+  caption    String   @default("")
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  folder Folder @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  @@index([folderId, sortOrder])
+}
+
+model Conversation {
+  id        String   @id @default(cuid())
+  visitorId String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  visitor  User      @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@index([updatedAt])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String
+  text           String
+  isRead         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@index([resetAt])
+}
