@@ -240,7 +240,7 @@ export function AdminMessagesClient() {
                   key={c.id}
                   type="button"
                   onClick={() => selectConversation(c.id)}
-                  className={`w-full border-b border-[var(--line)]/60 px-4 py-3.5 text-left transition ${
+                  className={`w-full border-b border-[#f3d3e4]/60 px-4 py-3.5 text-left transition ${
                     activeId === c.id ? 'bg-[var(--surface-2)]' : 'hover:bg-pink-50/60'
                   }`}
                 >

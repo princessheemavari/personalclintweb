@@ -272,7 +272,7 @@ export function AdminPhotosClient({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[var(--primary)]/40 bg-[var(--surface-2)] px-6 py-8 text-center transition hover:border-[var(--primary)]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#c2187a]/40 bg-[var(--surface-2)] px-6 py-8 text-center transition hover:border-[var(--primary)]">
                 {uploading ? (
                   <>
                     <Loader2 size={28} className="animate-spin text-[var(--primary)]" />
@@ -394,7 +394,7 @@ export function AdminPhotosClient({
                       <GripVertical size={14} />
                     </span>
                   )}
-                  <span className="absolute right-2.5 top-2.5 rounded-full bg-[var(--ink)]/75 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">
+                  <span className="absolute right-2.5 top-2.5 rounded-full bg-[#38102c]/75 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">
                     {photo.folder.name}
                   </span>
                   {isCover && (

@@ -146,7 +146,7 @@ export function AdminShell({
       {/* Mobile drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex bg-[var(--ink)]/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-50 flex bg-[#38102c]/50 backdrop-blur-sm lg:hidden"
           onClick={() => setDrawerOpen(false)}
         >
           <aside

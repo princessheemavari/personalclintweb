@@ -51,7 +51,7 @@ export function PhotoGalleryClient({
               >
                 <div className="absolute inset-0 bg-white/15 backdrop-blur-xl" />
                 <div className="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ink)]/30 backdrop-blur">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#38102c]/30 backdrop-blur">
                     <Lock size={26} />
                   </span>
                   <p className="text-sm font-semibold">Locked Photo</p>
@@ -87,7 +87,7 @@ export function PhotoGalleryClient({
       {/* Lightbox modal */}
       {activePhoto && activePhoto.imageUrl && selectedIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#38102c]/85 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelectedIndex(null)}

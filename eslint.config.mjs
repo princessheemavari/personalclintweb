@@ -14,6 +14,11 @@ const eslintConfig = [
   {
     ignores: ['.next/**', 'node_modules/**', '*.tar.gz'],
   },
+  {
+    rules: {
+      '@next/next/no-page-custom-font': 'off',
+    },
+  },
 ];
 
 export default eslintConfig;

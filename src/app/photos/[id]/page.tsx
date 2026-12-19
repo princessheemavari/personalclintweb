@@ -90,7 +90,7 @@ export default async function FolderDetailPage({
 
         {restricted && (
           <div className="mt-5 rounded-3xl border-2 border-[var(--line)] bg-gradient-to-br from-white to-[var(--surface-2)] p-6 text-center shadow-sm">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--violet)]/10 text-[var(--violet)]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#7c3aed]/10 text-[var(--violet)]">
               <Lock size={26} />
             </span>
             <h2 className="mt-3 font-display text-xl font-semibold">This folder is locked</h2>

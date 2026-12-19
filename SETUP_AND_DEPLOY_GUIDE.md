@@ -47,7 +47,7 @@ website/
 │   │       ├── public/        # profile, folders, folders/[id] (never leaks locked URLs!)
 │   │       ├── chat/          # Private visitor chat (strictly scoped to logged-in visitor)
 │   │       └── admin/         # Server-guarded + CSRF-checked admin APIs
-│   ├── components/            # Navbar, Footer, Toast, PhotoGalleryClient, ChatClient, LoginForm, RegisterForm, AdminShell
+│   ├── components/            # Navbar, FooterD, Toast, PhotoGalleryClient, ChatClient, LoginForm, RegisterForm, AdminShell
 │   │   └── admin/             # Admin client components
 │   ├── lib/                   # prisma, constants, data, validation (Zod), security, cloudinary, email, auth-guards
 │   ├── types/next-auth.d.ts   # TypeScript session role augmentation

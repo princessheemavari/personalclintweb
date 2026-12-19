@@ -392,7 +392,7 @@ export function AdminFoldersClient({ initialFolders }: { initialFolders: FolderI
       {/* Delete confirmation modal */}
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#38102c]/60 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >

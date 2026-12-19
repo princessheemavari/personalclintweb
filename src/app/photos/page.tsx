@@ -92,7 +92,7 @@ export default async function PhotosPage() {
                     )}
 
                     {folder.isLocked && (
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[var(--ink)]/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#38102c]/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
                         <Lock size={12} /> {restricted ? 'Locked' : 'Locked (Unlocked for you)'}
                       </span>
                     )}
